@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to Our Website</h1>
+    <button onclick="toggleDark()" class="dark-btn">🥶</button>
+</header>
+
+<main>
+    <div class="card">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h2>Register</h2>
+        
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            
+            <label>{{ form.username.label }}</label>
+            {{ form.username(class="form-control", placeholder="Enter your email") }}
+            
+            <label>{{ form.password.label }}</label>
+            <div class="password-box">
+                {{ form.password(class="form-control", id="password") }}
+                <span onclick="togglePassword()">👁</span>
+            </div>
+            
+            <label>{{ form.confirm_password.label }}</label>
+            {{ form.confirm_password(class="form-control", id="confirm_password") }}
+            
+            <button type="submit">{{ form.submit.label }}</button>
+        </form>
+
+        <p class="link">
+            Already have an account? <a href="/login">Sign in</a>
+        </p>
+    </div>
+</main>
+
+
+</body>
+</html>

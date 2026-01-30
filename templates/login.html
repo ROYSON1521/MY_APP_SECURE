@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to Our Website</h1>
+    <button onclick="toggleDark()" class="dark-btn">🥶</button>
+</header>
+
+<main>
+    <div class="card">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h2>Login</h2>
+        
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            
+            <label>{{ form.username.label }}</label>
+            {{ form.username(class="form-control") }}
+            
+            <label>{{ form.password.label }}</label>
+            <div class="password-box">
+                {{ form.password(class="form-control", id="password") }}
+                <span onclick="togglePassword()">👁</span>
+            </div>
+            
+            <button type="submit">{{ form.submit.label }}</button>
+        </form>
+
+        <p class="link">
+            <a href="/register">Create a New account</a>
+        </p>
+    </div>
+</main>
+
+
+
+</body>
+</html>

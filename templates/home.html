@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Welcome {{ username }}</h1>
+    <button onclick="toggleDark()" class="dark-btn">🥶</button>
+</header>
+
+<main>
+    <div class="card">
+        <h2>You are logged in </h2>
+        <p>Welcome to your secure dashboard!</p>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</main>
+
+</body>
+</html>
